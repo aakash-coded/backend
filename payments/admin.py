@@ -1,0 +1,10 @@
+from django.contrib import admin
+from .models import Payment
+
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = ('order', 'user', 'payment_method', 'status', 'amount', 'created_at')
+    list_filter = ('payment_method', 'status', 'created_at')
+    search_fields = ('order__id', 'user__email', 'user__username', 'transaction_id')
+    readonly_fields = ('order', 'user', 'amount', 'transaction_id', 'created_at')
